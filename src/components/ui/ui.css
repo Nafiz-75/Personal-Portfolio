@@ -1,0 +1,197 @@
+/* ---------- logo ---------- */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.95em;
+  color: var(--ink);
+}
+.logo-mark {
+  width: 3.4em;
+  height: auto;
+  flex: none;
+  filter: drop-shadow(0 4px 10px rgba(23, 80, 143, 0.18));
+  transition: transform 0.6s var(--ease-spring);
+}
+.logo:hover .logo-mark {
+  transform: rotate(-8deg) scale(1.06);
+}
+.logo-name {
+  font-weight: 600;
+  font-size: 1.3em;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+/* ---------- arrow circle ---------- */
+.arrow-circle {
+  --size: 44px;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  overflow: hidden;
+  flex: none;
+  transition:
+    background-color 0.4s var(--ease-out),
+    color 0.4s var(--ease-out),
+    border-color 0.4s var(--ease-out),
+    transform 0.5s var(--ease-spring);
+}
+.arrow-circle--solid {
+  background: var(--navy);
+  color: var(--on-navy);
+}
+.arrow-circle--outline {
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+}
+.arrow-circle__icon {
+  grid-area: 1 / 1;
+  width: 46%;
+  height: 46%;
+  transition: transform 0.55s var(--ease-out);
+}
+.arrow-circle__icon--b {
+  transform: translateX(-160%);
+}
+:is(a, button):hover > .arrow-circle .arrow-circle__icon--a,
+:is(a, button):hover .arrow-circle .arrow-circle__icon--a,
+.arrow-circle:hover .arrow-circle__icon--a {
+  transform: translateX(160%);
+}
+:is(a, button):hover .arrow-circle .arrow-circle__icon--b,
+.arrow-circle:hover .arrow-circle__icon--b {
+  transform: translateX(0);
+}
+:is(a, button):hover .arrow-circle--outline {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--on-navy);
+}
+
+/* ---------- pill link ---------- */
+.pill-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px 12px 20px;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 0.45s var(--ease-out);
+  white-space: nowrap;
+}
+.pill-link--solid {
+  background: var(--navy);
+  color: var(--on-navy);
+}
+.pill-link--ghost {
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: var(--surface);
+  backdrop-filter: blur(10px);
+}
+.pill-link__fill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--accent);
+  border-radius: inherit;
+  transform: translateY(101%);
+  transition: transform 0.55s var(--ease-out);
+}
+.pill-link:hover .pill-link__fill {
+  transform: translateY(0);
+}
+.pill-link:hover {
+  color: #0b1b33;
+}
+.pill-link__icon {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  transition: transform 0.5s var(--ease-spring);
+}
+.pill-link:hover .pill-link__icon {
+  transform: rotate(45deg);
+}
+
+/* ---------- cursor ---------- */
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1000;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+}
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--ink);
+  transition: transform 0.3s var(--ease-out);
+}
+.cursor-dot[data-state='hidden'] {
+  transform: scale(0);
+}
+.cursor-ring {
+  display: grid;
+  place-items: center;
+  width: 0;
+  height: 0;
+}
+.cursor-ring::before {
+  content: '';
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--ink) 45%, transparent);
+  transition:
+    width 0.45s var(--ease-out),
+    height 0.45s var(--ease-out),
+    background-color 0.45s var(--ease-out),
+    border-color 0.45s var(--ease-out);
+}
+.cursor-ring[data-state='hover']::before {
+  width: 58px;
+  height: 58px;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  border-color: var(--accent);
+}
+.cursor-ring[data-state='label']::before {
+  width: 92px;
+  height: 92px;
+  background: var(--navy);
+  border-color: var(--navy);
+}
+.cursor-ring__label {
+  position: relative;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--on-navy);
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 0.3s var(--ease-out),
+    transform 0.45s var(--ease-out);
+  white-space: nowrap;
+}
+.cursor-ring[data-state='label'] .cursor-ring__label {
+  opacity: 1;
+  transform: scale(1);
+}

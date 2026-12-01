@@ -1,0 +1,19 @@
+.scroll-velocity {
+  position: relative;
+  overflow: hidden;
+}
+.scroll-velocity__row {
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.scroll-velocity__track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+.scroll-velocity__item {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+}

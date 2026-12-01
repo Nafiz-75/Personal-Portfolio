@@ -1,0 +1,142 @@
+/* ------------------------------------------------------------------
+   Design tokens — one palette per theme, shared semantic names.
+   Light mode is lifted straight from the hero reference (warm paper +
+   deep navy + marigold script). Dark mode is its own night palette:
+   ink-blue paper, cream type, a cooler sky and a warmer accent.
+------------------------------------------------------------------- */
+:root {
+  --font-sans: 'Outfit Variable', 'Outfit', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Archivo Variable', 'Archivo', 'Outfit Variable', sans-serif;
+  --font-hero: 'Montserrat Variable', 'Montserrat', var(--font-sans);
+  --font-script: 'Allison', 'Brush Script MT', cursive;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 32px;
+  --radius-pill: 999px;
+
+  /* fluid spacing scale */
+  --space-1: clamp(4px, 0.4vw, 6px);
+  --space-2: clamp(8px, 0.7vw, 12px);
+  --space-3: clamp(12px, 1.1vw, 18px);
+  --space-4: clamp(16px, 1.6vw, 24px);
+  --space-5: clamp(24px, 2.4vw, 40px);
+  --space-6: clamp(32px, 3.6vw, 64px);
+  --space-7: clamp(56px, 6vw, 112px);
+  --space-8: clamp(80px, 10vw, 176px);
+
+  /* 1u = one pixel of the 1672×941 hero reference at the current width */
+  --u: calc(min(100vw, 2400px) / 1672);
+
+  --gutter: clamp(20px, 4.8vw, 80px);
+  --maxw: 1520px;
+
+  /* type scale */
+  --fs-xs: clamp(11px, 0.72vw, 13px);
+  --fs-sm: clamp(13px, 0.86vw, 15px);
+  --fs-base: clamp(15px, 1.02vw, 18px);
+  --fs-lg: clamp(17px, 1.3vw, 22px);
+  --fs-xl: clamp(22px, 2vw, 34px);
+  --fs-2xl: clamp(32px, 3.6vw, 64px);
+  --fs-3xl: clamp(44px, 6vw, 112px);
+  --fs-mega: clamp(64px, 13vw, 240px);
+}
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f3eee8;
+  --bg-2: #ece6de;
+  --bg-3: #e6dfd6;
+  --paper-glow: #fdfbf8;
+  --surface: rgba(255, 255, 255, 0.62);
+  --surface-strong: rgba(255, 255, 255, 0.86);
+  --surface-solid: #fbf8f4;
+  --ink: #0b1b33;
+  --ink-2: #243450;
+  --muted: #7a7e86;
+  --muted-2: #a4a39f;
+  --line: rgba(11, 27, 51, 0.14);
+  --line-soft: rgba(11, 27, 51, 0.08);
+
+  --navy: #0c2647;
+  --navy-2: #123866;
+  --blue: #17508f;
+  --blue-bright: #2c7be5;
+  --accent: #e9a23b;
+  --accent-2: #f2b85c;
+  --on-navy: #f6f1ea;
+
+  /* hero display gradient (Better / Tomorrow) */
+  --display-1: #0a1a33;
+  --display-2: #0f3263;
+  --display-3: #1a5296;
+
+  --sky-1: #0a4f9c;
+  --sky-2: #2a78c6;
+  --sky-3: #8cbbe6;
+  --sky-4: #d9e9f5;
+  --cloud: #ffffff;
+  --building: #7d7b78;
+  --sash: #0d2a50;
+  --ring: rgba(11, 27, 51, 0.16);
+
+  --shadow-1: 0 1px 2px rgba(11, 27, 51, 0.06), 0 8px 24px -12px rgba(11, 27, 51, 0.18);
+  --shadow-2: 0 2px 4px rgba(11, 27, 51, 0.04), 0 24px 60px -24px rgba(11, 27, 51, 0.28);
+  --grain-opacity: 0.05;
+
+  /* three.js scene */
+  --gl-bg: #f2ede6;
+  --gl-fog: #f2ede6;
+  --gl-dust: #0c2647;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #090e16;
+  --bg-2: #0d141f;
+  --bg-3: #131c2a;
+  --paper-glow: #142034;
+  --surface: rgba(22, 31, 46, 0.6);
+  --surface-strong: rgba(24, 34, 51, 0.88);
+  --surface-solid: #111a27;
+  --ink: #efe8de;
+  --ink-2: #d4ccc0;
+  --muted: #8c95a5;
+  --muted-2: #5d6676;
+  --line: rgba(239, 232, 222, 0.12);
+  --line-soft: rgba(239, 232, 222, 0.06);
+
+  --navy: #e9e1d4;
+  --navy-2: #c8d6ec;
+  --blue: #7fa9e6;
+  --blue-bright: #8db8ff;
+  --accent: #f3b04f;
+  --accent-2: #ffc977;
+  --on-navy: #0a111c;
+
+  --display-1: #f4ede3;
+  --display-2: #c8d9f3;
+  --display-3: #79a6e8;
+
+  --sky-1: #050c1c;
+  --sky-2: #0f2246;
+  --sky-3: #2c4677;
+  --sky-4: #c57a4a;
+  --cloud: #9fb3d6;
+  --building: #7c8699;
+  --sash: #1b3c6b;
+  --ring: rgba(239, 232, 222, 0.14);
+
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+  --shadow-2: 0 2px 4px rgba(0, 0, 0, 0.3), 0 30px 70px -30px rgba(0, 0, 0, 0.8);
+  --grain-opacity: 0.07;
+
+  --gl-bg: #090e16;
+  --gl-fog: #090e16;
+  --gl-dust: #8db8ff;
+}

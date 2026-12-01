@@ -1,0 +1,121 @@
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: auto;
+}
+.preloader__curtain {
+  --curve: 18%;
+  position: absolute;
+  inset: 0 0 -12vh 0;
+  /* curved trailing edge that flattens as it lifts */
+  border-radius: 0 0 50% 50% / 0 0 var(--curve) var(--curve);
+  will-change: transform;
+}
+.preloader__curtain--back {
+  background: var(--blue);
+}
+[data-theme='dark'] .preloader__curtain--back {
+  background: #13315c;
+}
+.preloader__curtain--front {
+  background: var(--bg);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: var(--ink);
+}
+.preloader__curtain--front::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(70% 60% at 50% 45%, var(--paper-glow), transparent 70%);
+  pointer-events: none;
+}
+
+.preloader__stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(18px, 2.4vw, 32px);
+  margin-top: -6vh;
+}
+.preloader__mark {
+  width: clamp(56px, 6vw, 92px);
+  height: auto;
+  overflow: visible;
+}
+.preloader__word {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-variation-settings: 'wdth' 112;
+  font-size: clamp(54px, 11vw, 190px);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  min-height: 1em;
+  text-align: center;
+  perspective: 900px;
+}
+.preloader__word .split-char {
+  background: linear-gradient(180deg, var(--display-1) 0%, var(--display-2) 55%, var(--display-3) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 0.05em;
+}
+
+.preloader__meta {
+  position: absolute;
+  left: var(--gutter);
+  bottom: calc(12vh + clamp(28px, 4vw, 56px));
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.preloader__name {
+  font-weight: 600;
+  font-size: clamp(16px, 1.3vw, 21px);
+}
+.preloader__role {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+.preloader__count {
+  position: absolute;
+  right: var(--gutter);
+  bottom: calc(12vh + clamp(20px, 3vw, 44px));
+  display: flex;
+  align-items: flex-start;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-variation-settings: 'wdth' 100;
+  font-size: clamp(56px, 8vw, 132px);
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.preloader__count sup {
+  font-size: 0.24em;
+  margin: 0.2em 0 0 0.2em;
+  font-family: var(--font-sans);
+  letter-spacing: 0;
+  color: var(--accent);
+  font-weight: 600;
+}
+.preloader__bar {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: calc(12vh + clamp(14px, 2vw, 28px));
+  height: 1px;
+  background: var(--line);
+  overflow: hidden;
+}
+.preloader__bar-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform-origin: left;
+}

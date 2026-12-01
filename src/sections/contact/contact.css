@@ -1,0 +1,179 @@
+.contact {
+  position: relative;
+  padding-top: var(--space-7);
+}
+.contact__panel {
+  --ink: var(--on-navy);
+  --ink-2: color-mix(in srgb, var(--on-navy) 80%, transparent);
+  --muted: color-mix(in srgb, var(--on-navy) 60%, transparent);
+  --line: color-mix(in srgb, var(--on-navy) 16%, transparent);
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(70% 60% at 85% 0%, color-mix(in srgb, var(--blue-bright) 28%, transparent), transparent 70%),
+    radial-gradient(50% 50% at 0% 100%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%),
+    var(--navy);
+  color: var(--ink);
+  border-radius: 40px 40px 0 0;
+  padding-top: var(--space-8);
+}
+[data-theme='dark'] .contact__panel {
+  background:
+    radial-gradient(70% 60% at 85% 0%, rgba(44, 123, 229, 0.35), transparent 70%),
+    radial-gradient(50% 50% at 0% 100%, rgba(243, 176, 79, 0.25), transparent 70%),
+    #e9e1d4;
+}
+.contact__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+@media (min-width: 1024px) and (min-aspect-ratio: 5/4) {
+  .contact__inner,
+  .contact__foot {
+    padding-right: calc(var(--gutter) + 150 * var(--u));
+  }
+}
+.contact__eyebrow {
+  color: var(--ink-2);
+}
+.contact__title {
+  display: flex;
+  flex-direction: column;
+  font-size: clamp(52px, 9.4vw, 176px);
+  font-weight: 900;
+  line-height: 0.9;
+  color: var(--ink);
+}
+.contact__title-row {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  column-gap: 0.25em;
+}
+.contact__script {
+  font-size: 0.82em;
+  letter-spacing: 0;
+  transform: rotate(-7deg) translateY(0.12em);
+  transform-origin: left bottom;
+  padding-right: 0.2em;
+}
+
+.contact__mail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 28px;
+  padding-block: var(--space-4);
+  border-block: 1px solid var(--line);
+}
+.contact__mail-link {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 28px);
+  font-family: var(--font-sans);
+  font-size: clamp(22px, 3.4vw, 56px);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.contact__mail-link .arrow-circle--solid {
+  background: var(--accent);
+  color: #0b1b33;
+}
+.contact__mail-text {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.7s var(--ease-out);
+  word-break: break-all;
+}
+.contact__mail-link:hover .contact__mail-text {
+  background-size: 100% 1px;
+}
+.contact__copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+  transition:
+    background-color 0.4s var(--ease-out),
+    color 0.4s var(--ease-out);
+}
+.contact__copy:hover,
+.contact__copy.is-copied {
+  background: var(--ink);
+  color: var(--navy);
+}
+.contact__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 26px;
+}
+.contact__social {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-base);
+  color: var(--ink);
+  opacity: 0.85;
+  transition:
+    opacity 0.3s,
+    transform 0.4s var(--ease-spring);
+}
+.contact__social:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+.contact__loc {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+.contact__pressure {
+  position: relative;
+  height: clamp(110px, 19vw, 360px);
+  margin-top: var(--space-7);
+  padding-inline: clamp(8px, 2vw, 32px);
+  color: var(--ink);
+}
+.contact__pressure .text-pressure-title {
+  font-family: 'Archivo Variable', sans-serif;
+}
+.contact__name-static {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-variation-settings: 'wdth' 125;
+  font-size: 15.5vw;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-align: center;
+  white-space: nowrap;
+}
+.contact__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-block: 26px 30px;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+.contact__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+}
+.contact__brand .logo-mark {
+  width: 28px;
+}
+.contact__top {
+  color: var(--ink);
+}
